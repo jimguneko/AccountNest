@@ -23,11 +23,16 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # JANGAN pakai android-actions/setup-android: v3 menjalankan
+      # `sdkmanager tools` dan paket legacy `tools` sudah tidak ada di repo
+      # Google (run pertama gagal di sini, exit code 1). Runner ubuntu
+      # sudah membawa SDK + cmdline-tools; tinggal tambah paket yang perlu.
       - name: Install SDK packages
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+        run: |
+          SDKMANAGER=$(command -v sdkmanager || ls "$ANDROID_SDK_ROOT"/cmdline-tools/*/bin/sdkmanager | head -1)
+          echo "sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
