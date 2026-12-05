@@ -39,6 +39,14 @@ android {
     if (keystorePropsFile.exists()) {
         keystoreProps.load(FileInputStream(keystorePropsFile))
     }
+    // CI (GitHub Actions): tanpa keystore.properties + accountnest.keystore,
+    // build debug memakai debug keystore bawaan dan release tanpa signing —
+    // kunci persisten TIDAK PERNAH masuk repo/CI. Di mesin lokal (file ada),
+    // perilaku tidak berubah: tetap kunci persisten.
+    val hasPersistentKey = keystorePropsFile.exists()
+        && rootProject.file(keystoreProps.getProperty("storeFile", "accountnest.keystore")).exists()
+        && keystoreProps.getProperty("storePassword") != null
+        && keystoreProps.getProperty("keyPassword") != null
     signingConfigs {
         create("persistent") {
             storeFile = rootProject.file(keystoreProps.getProperty("storeFile", "accountnest.keystore"))
@@ -51,7 +59,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("persistent")
+            if (hasPersistentKey) signingConfig = signingConfigs.getByName("persistent")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -59,7 +67,7 @@ android {
         }
         debug {
             isDebuggable = false
-            signingConfig = signingConfigs.getByName("persistent")
+            if (hasPersistentKey) signingConfig = signingConfigs.getByName("persistent")
         }
     }
 
