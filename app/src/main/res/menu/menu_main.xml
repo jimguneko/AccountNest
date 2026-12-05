@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- menu toolbar HANYA berisi tombol ⋮. Ketuk ⋮ membuka
+     bottom sheet ringkas (showMainMenuSheet), BUKAN popup sistem
+     yang besar seperti sebelumnya. Semua isi menu lama tetap ada
+     di bottom sheet itu. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/menu_open_sheet"
+        android:icon="@drawable/ic_more_vert"
+        android:title="Menu"
+        app:showAsAction="always" />
+</menu>

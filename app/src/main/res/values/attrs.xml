@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Atribut warna kustom untuk 14 Tema UI. Setiap tema di
+     themes.xml mengisi atribut ini; layout + kode membaca ?attr/...
+     (bukan @color/...) supaya ganti tema langsung berlaku tanpa
+     restart manual (setTheme + recreate). Warna per slot (PALETTE di
+     Slot.kt) TIDAK pakai atribut ini — tetap berlaku di semua tema. -->
+<resources>
+    <attr name="appToolbarBg" format="color" />
+    <attr name="appToolbarTitle" format="color" />
+    <attr name="appToolbarSubtitle" format="color" />
+    <attr name="appWarningText" format="color" />
+    <attr name="appWarningBg" format="color" />
+    <attr name="appCardStroke" format="color" />
+    <attr name="appInputBg" format="color" />
+    <attr name="appBadgeBg" format="color" />
+    <!-- Teks di atas tombol aksen (colorSecondary): putih di sebagian
+         tema, gelap di tema yang aksennya terang (emas, cyan neon,
+         peach pastel, dst.) — selalu dipasangkan dengan aksennya. -->
+    <attr name="appOnAccent" format="color" />
+    <attr name="appErrorText" format="color" />
+</resources>

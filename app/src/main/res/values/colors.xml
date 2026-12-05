@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gaya UI "Biru Sporty + Oranye" (Alternatif 2, pilihan Jimmy
+         4 Des 18:14): navy gelap sebagai warna utama, oranye terang sebagai
+         aksen, teks putih tebal. Referensi mockup:
+         ui-samples/media-generation-ui-alt-2-biru-sporty-*.webp -->
+    <color name="primary">#0A1E5B</color>
+    <color name="primary_dark">#071744</color>
+    <color name="accent">#FF6B1A</color>
+    <color name="accent_dark">#E85A00</color>
+    <color name="bg">#EEF2FA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#E7EDF9</color>
+    <color name="text_main">#0A1E5B</color>
+    <color name="text_dim">#4A5A7A</color>
+    <color name="bg_input">#FFFFFF</color>
+    <color name="bg_badge">#FFE3D1</color>
+    <color name="bg_button_primary">#FF6B1A</color>
+    <color name="card_stroke">#D5DEEE</color>
+    <color name="warning_text">#92400E</color>
+    <color name="warning_bg">#FEF3C7</color>
+</resources>

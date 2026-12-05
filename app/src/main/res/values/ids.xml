@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ID aksi menu. Dulu didefinisikan sebagai item di
+     menu_main.xml; kini menu ⋮ hanya berisi tombol ⋮ dan
+     semua aksi dipanggil dari bottom sheet (showMainMenuSheet →
+     onMenuAction), jadi ID-ID ini didefinisikan di sini supaya
+     R.id.* tetap ada untuk kode Kotlin. -->
+<resources>
+    <item type="id" name="menu_sort_favorite" />
+    <item type="id" name="menu_sort_alpha" />
+    <item type="id" name="menu_sort_last" />
+    <item type="id" name="menu_sort_most" />
+    <item type="id" name="menu_sort_newest" />
+    <item type="id" name="menu_toggle_view" />
+    <item type="id" name="menu_edit_slot" />
+    <item type="id" name="menu_show_warning" />
+    <item type="id" name="menu_theme" />
+    <item type="id" name="menu_ui_theme" />
+    <item type="id" name="menu_font_size" />
+    <item type="id" name="menu_lock" />
+    <item type="id" name="menu_export" />
+    <item type="id" name="menu_import" />
+    <item type="id" name="menu_reset_all_sessions" />
+    <item type="id" name="menu_export_list" />
+    <item type="id" name="menu_check_presets" />
+    <item type="id" name="menu_check_stale" />
+    <item type="id" name="menu_language" />
+    <item type="id" name="menu_about" />
+</resources>

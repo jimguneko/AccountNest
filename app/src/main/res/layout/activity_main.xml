@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout responsif: lebar penuh (match_parent) + margin adaptif
+     (@dimen/activity_horizontal_margin: 16dp HP, 24dp tablet kecil,
+     32dp tablet besar). Semua ukuran teks pakai sp, jadi font/display
+     scaling sistem tetap dihormati. -->
+<!-- PERBAIKAN dari screenshot Jimmy 4 Des 19:03 (mode gelap):
+     (1) padding 16dp TIDAK LAGI di root: fitsSystemWindows="true" di root
+     MENGGANTI padding root dengan inset sistem (kiri/kanan = 0 di HP),
+     itulah kenapa tagline, kotak peringatan, pencarian, dan tombol di
+      Dulu menempel ke tepi layar. Sekarang padding ada di wadah DALAM
+     (innerLayout) — toolbar tetap full-bleed navy, isi lain bermargin.
+     (2) Tombol aksi utama (refresh, "+ Tambah Akun") oranye + teks putih
+     tebal — bukan lagi warna default Material yang gelap di mode gelap.
+     (3) Kotak peringatan versi ringkas + tombol ✕ untuk menutup (pilihan
+     tersimpan di pengaturan). (4) Tagline dipendekkan + ada petunjuk
+     gesture satu baris di bawahnya. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/appToolbarBg"
+        app:titleTextAppearance="@style/ToolbarTitle"
+        app:subtitleTextAppearance="@style/ToolbarSubtitle" />
+
+    <LinearLayout
+        android:id="@+id/innerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="@dimen/activity_horizontal_margin">
+
+        <TextView
+            android:id="@+id/taglineText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_tagline"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/hintText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/gesture_hint"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="10sp" />
+
+        <!-- PERBAIKAN kotak peringatan terpotong (screenshot Jimmy
+             4 Des 19:15): baris terakhir "berbeda (phishing)" terpotong
+             setengah di tepi bawah kotak. Penyebab: warningText (multi-baris,
+             layout_weight) berdampingan dengan tombol ✕ (satu baris) di
+             baris horizontal dengan baselineAligned default (true) — tinggi
+             baris bisa terukur dari baseline baris pertama sehingga baris
+             terakhir teks terpotong. Perbaikan: baselineAligned="false",
+             tombol ✕ menempel ke atas (layout_gravity="top"), padding
+             vertikal ditambah, dan lineSpacingExtra supaya ada ruang napas.
+             Tinggi tetap wrap_content, tanpa maxLines — teks harus tampil
+             utuh berapa pun barisnya. Isi teks TIDAK diubah. -->
+        <LinearLayout
+            android:id="@+id/warningRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="?attr/appWarningBg"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/warningText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/warning_no_password_short"
+                android:textColor="?attr/appWarningText"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/warningDismiss"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@string/warning_dismiss"
+                android:padding="4dp"
+                android:text="✕"
+                android:textColor="?attr/appWarningText"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/searchInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_search"
+                android:hint="@string/search_hint"
+                android:padding="12dp"
+                android:singleLine="true"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="?attr/colorOnSurfaceVariant"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/refreshButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="?attr/colorSecondary"
+                android:minWidth="48dp"
+                android:text="↻"
+                android:textColor="?attr/appOnAccent"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/categoryChips"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:singleLine="false" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/slotList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:layout_weight="1"
+            android:clipToPadding="false" />
+
+        <TextView
+            android:id="@+id/emptyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="16dp"
+            android:text="@string/no_account"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/addButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="?attr/colorSecondary"
+            android:text="@string/add_account"
+            android:textColor="?attr/appOnAccent"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

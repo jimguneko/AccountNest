@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 14 Tema UI (menu ⋮ → "Tema UI"). Indeks = UiTheme.*
+         / SlotRepository.UI_THEME_*; urutan HARUS sama dengan pemetaan
+         UiTheme.resId(). -->
+    <string name="menu_ui_theme">Tema UI</string>
+    <string name="ui_theme_title">Tema UI</string>
+    <string-array name="ui_theme_names">
+        <item>Biru Sporty + Oranye</item>
+        <item>Material 3 Expressive</item>
+        <item>Minimalis Bersih</item>
+        <item>Gelap Premium</item>
+        <item>Warna-warni Kategori</item>
+        <item>Hitam + Emas</item>
+        <item>Hijau Tosca</item>
+        <item>Warna-warni Tegas</item>
+        <item>Cyberpunk</item>
+        <item>Glassmorphism</item>
+        <item>Y2K Retro</item>
+        <item>Aurora Gradient</item>
+        <item>Neumorphism</item>
+        <item>Pastel Lembut</item>
+    </string-array>
+</resources>

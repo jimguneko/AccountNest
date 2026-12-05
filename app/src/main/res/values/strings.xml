@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AccountNest Ultimate</string>
+    <string name="app_tagline">Semua akunmu, satu tempat.</string>
+    <string name="warning_no_password">PERINGATAN: Aplikasi ini TIDAK PERNAH menyimpan atau meminta password kamu. Login hanya di situs resmi tiap layanan, di dalam slot akun masing-masing. Jangan pernah mengetik password di halaman yang alamatnya berbeda dari layanan yang kamu buka — itu bisa jadi halaman palsu (phishing). Kalau ada yang meminta password di luar situs resminya, tutup dan jangan lanjutkan.</string>
+    <!-- Versi ringkas untuk kotak peringatan di layar utama. -->
+    <string name="warning_no_password_short">Aplikasi ini TIDAK PERNAH menyimpan atau meminta password. Login hanya di situs resmi tiap layanan — jangan ketik password di halaman yang alamatnya berbeda (phishing).</string>
+    <string name="warning_dismiss">Tutup peringatan</string>
+    <!-- petunjuk gesture pengganti 3 tombol lingkaran di kartu. -->
+    <string name="gesture_hint">Geser kanan: favorit • Geser kiri: hapus • Tahan kartu: edit</string>
+    <string name="search_hint">Cari akun…</string>
+    <string name="add_account">+ Tambah Akun</string>
+    <string name="no_account">Tidak ada akun yang cocok.</string>
+
+    <string name="menu_sort_favorite">Urut: Favorit dulu</string>
+    <string name="menu_sort_alpha">Urut: Abjad (A–Z)</string>
+    <string name="menu_sort_last">Urut: Terakhir dibuka</string>
+    <string name="menu_sort_most">Urut: Paling sering dibuka</string>
+    <string name="menu_sort_newest">Urut: Terbaru</string>
+    <string name="menu_toggle_view">Tampilan List / Grid</string>
+    <string name="menu_edit_slot">Edit akun…</string>
+    <string name="menu_show_warning">Tampilkan peringatan lagi</string>
+    <string name="menu_theme">Tema (Terang / Gelap)</string>
+    <string name="menu_font_size">Ukuran Font (Kecil / Normal / Besar)</string>
+    <string name="font_size_title">Ukuran Font</string>
+    <string name="slot_color_label">Warna slot — dipakai untuk huruf awal akun, supaya varian gampang dibedakan (mis. Muse 1 hijau, Muse 2 biru)</string>
+    <string name="menu_lock">Kunci Aplikasi (PIN / Biometrik)</string>
+    <string name="menu_export">Ekspor Backup (ZIP + sesi)</string>
+    <string name="menu_import">Impor Backup (ZIP)</string>
+    <string name="menu_reset_all_sessions">Reset Semua Sesi</string>
+    <string name="menu_export_list">Ekspor Daftar Layanan (TXT)</string>
+    <string name="menu_check_presets">Periksa URL Preset</string>
+    <string name="menu_check_stale">Periksa Sesi Lama (30 hari)</string>
+    <string name="menu_language">Bahasa (Indonesia / English)</string>
+    <string name="menu_about">Tentang AccountNest Ultimate</string>
+
+    <string name="menu_back">Kembali</string>
+    <string name="menu_forward">Maju</string>
+    <string name="menu_reload">Muat ulang</string>
+    <string name="menu_close">Tutup</string>
+    <string name="menu_logout">Keluar sesi (slot ini)</string>
+</resources>

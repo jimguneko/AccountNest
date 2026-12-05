@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <EditText
+        android:id="@+id/pinInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="PIN"
+        android:inputType="numberPassword"
+        android:maxLength="8" />
+
+    <TextView
+        android:id="@+id/pinError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="?attr/appErrorText"
+        android:visibility="gone" />
+
+    <!-- grid pola 3x3 + petunjuknya. Hanya tampil bila jenis
+         kunci yang diatur adalah Pola (showPinDialog / setup pola);
+         bila jenis kunci PIN, kolom angka di atas yang dipakai. -->
+    <TextView
+        android:id="@+id/patternHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:visibility="gone" />
+
+    <id.tuah.accountnest.PatternLockView
+        android:id="@+id/patternView"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_marginTop="4dp"
+        android:visibility="gone" />
+
+    <!-- tombol alih metode di dialog buka kunci pertama-buka:
+         "Pakai Pola" (di bawah kolom PIN, di atas tombol Biometrik) dan
+         "Pakai PIN" (di dialog pola). Default GONE: hanya showPinDialog
+         yang menampilkannya; dialog atur kunci tidak menyentuhnya. -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnUsePattern"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Pakai Pola"
+        android:visibility="gone"
+        app:backgroundTint="?attr/colorSecondary"
+        android:textColor="?attr/appOnAccent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnUsePin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Pakai PIN"
+        android:visibility="gone"
+        app:backgroundTint="?attr/colorSecondary"
+        android:textColor="?attr/appOnAccent" />
+
+    <!-- SATU tombol "Biometrik" saja (prompt biometrik
+         sistem). Default GONE: hanya showPinDialog yang
+         menampilkannya (dialog atur kunci memakai layout ini juga,
+         tapi tidak menyentuh tombol ini). -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnBiometric"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Biometrik"
+        android:visibility="gone"
+        app:backgroundTint="?attr/colorSecondary"
+        android:textColor="?attr/appOnAccent" />
+</LinearLayout>

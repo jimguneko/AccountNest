@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AccountNest Ultimate</string>
+    <string name="app_tagline">All your accounts, one place.</string>
+    <string name="warning_no_password">WARNING: This app NEVER stores or asks for your password. Log in only on the official website of each service, inside its own account slot. Never type your password on a page whose address differs from the service you opened — it may be a fake page (phishing). If anything asks for your password outside the official site, close it and do not continue.</string>
+    <string name="warning_no_password_short">This app NEVER stores or asks for your password. Log in only on each service\'s official site — never type your password on a page whose address differs (phishing).</string>
+    <string name="warning_dismiss">Dismiss warning</string>
+    <string name="gesture_hint">Swipe right: favorite • Swipe left: delete • Long-press card: edit</string>
+    <string name="search_hint">Search accounts…</string>
+    <string name="add_account">+ Add Account</string>
+    <string name="no_account">No matching accounts.</string>
+
+    <string name="menu_sort_favorite">Sort: Favorites first</string>
+    <string name="menu_sort_alpha">Sort: Alphabetical (A–Z)</string>
+    <string name="menu_sort_last">Sort: Last opened</string>
+    <string name="menu_sort_most">Sort: Most opened</string>
+    <string name="menu_sort_newest">Sort: Newest</string>
+    <string name="menu_toggle_view">List / Grid view</string>
+    <string name="menu_edit_slot">Edit account…</string>
+    <string name="menu_show_warning">Show warning again</string>
+    <string name="menu_theme">Theme (Light / Dark)</string>
+    <string name="menu_lock">App Lock (PIN / Biometric)</string>
+    <string name="menu_export">Export Backup (ZIP + sessions)</string>
+    <string name="menu_import">Import Backup (ZIP)</string>
+    <string name="menu_reset_all_sessions">Reset All Sessions</string>
+    <string name="menu_export_list">Export Service List (TXT)</string>
+    <string name="menu_check_presets">Check Preset URLs</string>
+    <string name="menu_check_stale">Check Old Sessions (30 days)</string>
+    <string name="menu_language">Language (Indonesia / English)</string>
+    <string name="menu_about">About AccountNest Ultimate</string>
+
+    <string name="menu_back">Back</string>
+    <string name="menu_forward">Forward</string>
+    <string name="menu_reload">Reload</string>
+    <string name="menu_close">Close</string>
+    <string name="menu_logout">Log out (this slot)</string>
+</resources>

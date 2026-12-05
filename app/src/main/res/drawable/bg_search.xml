@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- kolom pencarian gaya sporty: sudut membulat, garis aksen
+     tema, isi mengikuti warna permukaan. warna dari atribut tema
+     (?attr/...) supaya ikut ganti tema. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="24dp" />
+    <solid android:color="?attr/appInputBg" />
+    <stroke android:width="2dp" android:color="?attr/colorSecondary" />
+</shape>

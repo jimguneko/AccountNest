@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Biru Sporty + Oranye, mode gelap: permukaan navy gelap,
+         aksen oranye tetap menyala, teks putih. Nama warna sama dengan
+         values/colors.xml supaya tema yang sama berlaku di kedua mode. -->
+    <color name="primary">#1B3A8F</color>
+    <color name="primary_dark">#0A1E5B</color>
+    <color name="accent">#FF7A1A</color>
+    <color name="accent_dark">#FF6B1A</color>
+    <color name="bg">#08122E</color>
+    <color name="surface">#101D45</color>
+    <color name="surface_variant">#1A2C5E</color>
+    <color name="text_main">#FFFFFF</color>
+    <color name="text_dim">#B9C4E2</color>
+    <color name="bg_input">#16264F</color>
+    <color name="bg_badge">#3A2410</color>
+    <color name="bg_button_primary">#FF7A1A</color>
+    <color name="card_stroke">#2A3D75</color>
+    <color name="warning_text">#FFD08A</color>
+    <color name="warning_bg">#3A2A00</color>
+</resources>
