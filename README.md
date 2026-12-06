@@ -1,4 +1,4 @@
-# AccountNest Ultimate — 1.0 (Open Source, Gratis)
+# AccountNest Ultimate — 1.6 (Open Source, Gratis)
 
 **Dikembangkan oleh Jimmy × Muse.**
 Powered by Meta Muse.
@@ -20,9 +20,12 @@ bisa login banyak akun layanan yang sama sekaligus tanpa tercampur.
   (WebView Multi-Profile `slot_<id>`)
 - **50+ preset layanan** — AI, Media Sosial, Akun, Keuangan, Kerja,
   Belanja, Hiburan, Belajar, Berita — plus kategori bebas
-- **Browser di dalam slot** — JavaScript, zoom, file chooser, download ke
-  aplikasi luar, kembali/maju/reload, progress bar. Tanpa address bar,
-  tanpa tab, tanpa mode desktop
+- **Browser di dalam slot** — JavaScript, zoom, file chooser, unduh file
+  di aplikasi dengan pemilih "Save as" (pilih folder, nama file asli bisa
+  di-rename, ketuk Simpan baru unduhan dimulai — termasuk unduhan blob:
+  dari situs seperti muse.ai yang dialirkan per 1 MB supaya file besar
+  tidak membuat aplikasi force close, sesi login slot ikut — tanpa perlu izin penyimpanan), kembali/maju/reload, progress bar. Tanpa
+  address bar, tanpa tab, tanpa mode desktop
 - **Kunci aplikasi** — sidik jari, PIN, atau pola (grid 3x3, min. 4 titik).
   Hanya saat pertama buka aplikasi; bisa dimatikan/dinyalakan sepenuhnya
   dari menu tanpa hapus data. Pola disimpan sebagai hash SHA-256+salt

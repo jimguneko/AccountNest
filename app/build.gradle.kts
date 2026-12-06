@@ -20,8 +20,8 @@ android {
         applicationId = "id.tuah.accountnest"
         minSdk = 31
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 7
+        versionName = "1.6"
     }
 
     // Tanda tangan PERSISTEN (kunci BARU, dibuat 5 Des 2026 untuk
