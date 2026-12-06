@@ -39,10 +39,6 @@ class SlotRepository(context: Context) {
 
     // ---- Pengaturan aplikasi (disimpan di prefs yang sama) ----
 
-    var themeMode: Int
-        get() = prefs.getInt(KEY_THEME, THEME_SYSTEM)
-        set(v) = prefs.edit().putInt(KEY_THEME, v).apply()
-
     var gridView: Boolean
         get() = prefs.getBoolean(KEY_GRID, false)
         set(v) = prefs.edit().putBoolean(KEY_GRID, v).apply()
@@ -77,7 +73,6 @@ class SlotRepository(context: Context) {
     // I-26: pengaturan yang ikut tercadangkan di backup ZIP.
     // Sengaja TIDAK termasuk PIN/biometrik — kunci tidak ikut dibackup.
     fun settingsToJson(): String = JSONObject().apply {
-        put("themeMode", themeMode)
         put("gridView", gridView)
         put("sortMode", sortMode)
         put("locale", locale)
@@ -90,7 +85,6 @@ class SlotRepository(context: Context) {
         if (raw.isNullOrBlank()) return
         try {
             val o = JSONObject(raw)
-            themeMode = o.optInt("themeMode", themeMode)
             gridView = o.optBoolean("gridView", gridView)
             sortMode = o.optInt("sortMode", sortMode)
             val loc = o.optString("locale", "")
@@ -106,7 +100,6 @@ class SlotRepository(context: Context) {
         const val PREFS_NAME = "accountnest_ultimate"
         const val KEY_SLOTS = "slots_json"
 
-        const val KEY_THEME = "theme_mode"
         const val KEY_GRID = "grid_view"
         const val KEY_SORT = "sort_mode"
         const val KEY_LOCALE = "locale"
@@ -116,10 +109,6 @@ class SlotRepository(context: Context) {
         const val LOCALE_SYSTEM = "system"
         const val LOCALE_ID = "id"
         const val LOCALE_EN = "en"
-
-        const val THEME_SYSTEM = 0
-        const val THEME_LIGHT = 1
-        const val THEME_DARK = 2
 
         // indeks Tema UI (lihat UiTheme + R.array.ui_theme_names;
         // urutan HARUS sama). Default SPORTY.

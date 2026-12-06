@@ -28,7 +28,6 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
@@ -89,7 +88,6 @@ class MainActivity : AppCompatActivity(), SlotAdapter.Listener {
         super.onCreate(savedInstanceState)
         // I-38: terapkan bahasa pilihan sebelum layout dibuat.
         LocaleHelper.apply(repo.locale)
-        applyTheme()
         // Android 12+ / target 36: edge-to-edge wajib.
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_main)
@@ -436,15 +434,6 @@ class MainActivity : AppCompatActivity(), SlotAdapter.Listener {
         findViewById<Button>(R.id.addButton)?.setScaledSize(15f, mode)
     }
 
-    private fun applyTheme() {
-        val mode = when (repo.themeMode) {
-            SlotRepository.THEME_LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
-            SlotRepository.THEME_DARK -> AppCompatDelegate.MODE_NIGHT_YES
-            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-        }
-        AppCompatDelegate.setDefaultNightMode(mode)
-    }
-
     private fun applyLayoutManager() {
         // Layout responsif: kolom grid menyesuaikan lebar layar.
         // Daftar (list) selalu 1 kolom; grid: 1 kolom HP kecil,
@@ -728,7 +717,6 @@ class MainActivity : AppCompatActivity(), SlotAdapter.Listener {
                 findViewById<View>(R.id.warningRow)?.visibility = View.VISIBLE
                 true
             }
-            R.id.menu_theme -> { showThemeDialog(); true }
             R.id.menu_ui_theme -> { showUiThemeDialog(); true }
             R.id.menu_font_size -> { showFontSizeDialog(); true }
             R.id.menu_lock -> { showLockDialog(); true }
@@ -814,7 +802,6 @@ class MainActivity : AppCompatActivity(), SlotAdapter.Listener {
         row(android.R.drawable.ic_menu_today, getString(R.string.menu_sort_newest)) { onMenuAction(R.id.menu_sort_newest) }
         section("Tampilan")
         row(android.R.drawable.ic_menu_view, getString(R.string.menu_toggle_view)) { onMenuAction(R.id.menu_toggle_view) }
-        row(android.R.drawable.ic_menu_gallery, getString(R.string.menu_theme)) { onMenuAction(R.id.menu_theme) }
         row(android.R.drawable.ic_menu_slideshow, getString(R.string.menu_ui_theme)) { onMenuAction(R.id.menu_ui_theme) }
         row(android.R.drawable.ic_menu_preferences, getString(R.string.menu_font_size)) { onMenuAction(R.id.menu_font_size) }
         section("Akun")
@@ -849,20 +836,6 @@ class MainActivity : AppCompatActivity(), SlotAdapter.Listener {
             .setTitle(R.string.font_size_title)
             .setSingleChoiceItems(names, repo.fontSizeMode) { dialog, which ->
                 repo.fontSizeMode = which
-                dialog.dismiss()
-                recreate()
-            }
-            .setNegativeButton("Batal", null)
-            .show()
-    }
-
-    private fun showThemeDialog() {
-        val names = arrayOf("Ikuti sistem", "Terang", "Gelap")
-        AlertDialog.Builder(this)
-            .setTitle("Tema")
-            .setSingleChoiceItems(names, repo.themeMode) { dialog, which ->
-                repo.themeMode = which
-                applyTheme()
                 dialog.dismiss()
                 recreate()
             }
@@ -1402,7 +1375,6 @@ class MainActivity : AppCompatActivity(), SlotAdapter.Listener {
                 backup.settingsJson?.let { repo.applySettingsJson(it) }
                 backup.webViewDir?.let { BackupManager.applyWebViewBackup(this, it) }
                 mergeImported(backup.slots, "file backup")
-                applyTheme()
                 Toast.makeText(this, "Restore selesai — aplikasi restart.", Toast.LENGTH_LONG).show()
                 restartApp()
             }

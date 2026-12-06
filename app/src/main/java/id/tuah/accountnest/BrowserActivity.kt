@@ -253,7 +253,7 @@ class BrowserActivity : AppCompatActivity() {
         settings.javaScriptCanOpenWindowsAutomatically = true
         settings.setSupportMultipleWindows(false)
         settings.mediaPlaybackRequiresUserGesture = false
-        settings.userAgentString = settings.userAgentString + " AccountNest/1.6"
+        settings.userAgentString = settings.userAgentString + " AccountNest/1.7"
 
         // I-13: Safe Browsing + HTTPS-only (tolak mixed content).
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW

@@ -13,7 +13,6 @@
     <item type="id" name="menu_toggle_view" />
     <item type="id" name="menu_edit_slot" />
     <item type="id" name="menu_show_warning" />
-    <item type="id" name="menu_theme" />
     <item type="id" name="menu_ui_theme" />
     <item type="id" name="menu_font_size" />
     <item type="id" name="menu_lock" />

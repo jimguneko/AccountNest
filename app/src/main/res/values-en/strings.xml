@@ -18,7 +18,6 @@
     <string name="menu_toggle_view">List / Grid view</string>
     <string name="menu_edit_slot">Edit account…</string>
     <string name="menu_show_warning">Show warning again</string>
-    <string name="menu_theme">Theme (Light / Dark)</string>
     <string name="menu_lock">App Lock (PIN / Biometric)</string>
     <string name="menu_export">Export Backup (ZIP + sessions)</string>
     <string name="menu_import">Import Backup (ZIP)</string>

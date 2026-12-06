@@ -20,7 +20,6 @@
     <string name="menu_toggle_view">Tampilan List / Grid</string>
     <string name="menu_edit_slot">Edit akun…</string>
     <string name="menu_show_warning">Tampilkan peringatan lagi</string>
-    <string name="menu_theme">Tema (Terang / Gelap)</string>
     <string name="menu_font_size">Ukuran Font (Kecil / Normal / Besar)</string>
     <string name="font_size_title">Ukuran Font</string>
     <string name="slot_color_label">Warna slot — dipakai untuk huruf awal akun, supaya varian gampang dibedakan (mis. Muse 1 hijau, Muse 2 biru)</string>

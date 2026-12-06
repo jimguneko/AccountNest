@@ -1,4 +1,4 @@
-# AccountNest Ultimate — 1.6 (Open Source, Gratis)
+# AccountNest Ultimate — 1.7 (Open Source, Gratis)
 
 **Dikembangkan oleh Jimmy × Muse.**
 Powered by Meta Muse.
